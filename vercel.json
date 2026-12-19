@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://mamzma6666.codeberg.page/thikra-app/",
+      "permanent": false
+    }
+  ]
+}
