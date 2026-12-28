@@ -122,7 +122,7 @@ html,body{touch-action:pan-y}
       .page{padding-bottom:calc(var(--section-py) + 56px)}
     </style>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"9b6e55eb-6205-4a07-a1eb-0b065154e07f",serviceWorkerPath:"push/onesignal/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/push/onesignal/"},welcomeNotification:{title:"إرث باسل",message:"شكرًا لاشتراكك، هيوصلك تذكير تلاوة اليوم كل يوم"},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,delay:{pageViews:1,timeDelay:8},text:{actionMessage:"تحب يوصلك تذكير يومي بتلاوة اليوم وإشعار عند إضافة حاجة جديدة؟",acceptButton:"موافق",cancelButton:"لا شكرًا"}}]}}});});</script>
+<script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:(location.hostname==="irth-basil.vercel.app"?"b4c74fb7-8248-4f07-b4ce-8fba0a55e34d":"9b6e55eb-6205-4a07-a1eb-0b065154e07f"),serviceWorkerPath:(location.hostname==="irth-basil.vercel.app"?"push/onesignal/OneSignalSDKWorker.js":"thikra-app/push/onesignal/OneSignalSDKWorker.js"),serviceWorkerParam:{scope:(location.hostname==="irth-basil.vercel.app"?"/push/onesignal/":"/thikra-app/push/onesignal/")},welcomeNotification:{title:"إرث باسل",message:"شكرًا لاشتراكك، هيوصلك تذكير تلاوة اليوم كل يوم"},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,delay:{pageViews:1,timeDelay:8},text:{actionMessage:"تحب يوصلك تذكير يومي بتلاوة اليوم وإشعار عند إضافة حاجة جديدة؟",acceptButton:"موافق",cancelButton:"لا شكرًا"}}]}}});});</script>
 </head>
   <body>
     <div id="root"></div>
