@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://irth-basil.vercel.app/sitemap.xml

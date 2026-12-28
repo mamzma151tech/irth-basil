@@ -1,0 +1,39 @@
+{
+  "name": "إرث باسل — تلاوات ودروس م. باسل مؤنس رحمه الله",
+  "short_name": "إرث باسل",
+  "description": "تلاوات القرآن الكريم ودروس الشيخ وفيديوهاته في مكان واحد — صدقة جارية على روحه.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#04120f",
+  "theme_color": "#04120f",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./?source=pwa"
+}
