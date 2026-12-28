@@ -1,0 +1,22 @@
+name: Unpack tilawa pages
+on:
+  push:
+    paths:
+      - tilawa-pages-v108.zip
+      - .github/workflows/unpack-tilawa.yml
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract pages
+        run: |
+          unzip -o tilawa-pages-v108.zip 'tilawa-*.html'
+          rm tilawa-pages-v108.zip .github/workflows/unpack-tilawa.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add tilawa-*.html tilawa-pages-v108.zip .github/workflows/unpack-tilawa.yml
+          git commit -m 'Add tilawa share pages v108'
+          git push
