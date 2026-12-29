@@ -123,7 +123,7 @@ html,body{touch-action:pan-y}
     </style>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:(location.hostname==="irth-basil.vercel.app"?"b4c74fb7-8248-4f07-b4ce-8fba0a55e34d":"9b6e55eb-6205-4a07-a1eb-0b065154e07f"),serviceWorkerPath:(location.hostname==="irth-basil.vercel.app"?"push/onesignal/OneSignalSDKWorker.js":"thikra-app/push/onesignal/OneSignalSDKWorker.js"),serviceWorkerParam:{scope:(location.hostname==="irth-basil.vercel.app"?"/push/onesignal/":"/thikra-app/push/onesignal/")},welcomeNotification:{title:"إرث باسل",message:"شكرًا لاشتراكك، هيوصلك تذكير تلاوة اليوم كل يوم"},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,delay:{pageViews:1,timeDelay:8},text:{actionMessage:"تحب يوصلك تذكير يومي بتلاوة اليوم وإشعار عند إضافة حاجة جديدة؟",acceptButton:"موافق",cancelButton:"لا شكرًا"}}]}}});});</script>
-</head>
+<style id="v112-header-fix">header{background:rgba(4,18,15,.97)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,104,.18)}html[data-theme="light"] header{background:rgba(250,246,235,.97)!important}</style></head>
   <body>
     <div id="root"></div>
     <script>(function(){'use strict';
@@ -570,17 +570,24 @@ function render(list){
  if(!list.length){box.appendChild(el('div','color:rgba(242,232,213,.75);font-size:17px;line-height:1.8;text-align:center;padding:14px 10px','لسه مفيش قصص، كن أول من يكتب قصته'));return;}
  list.forEach(function(r){box.appendChild(card(r.name,r.story));});
 }
+var FALLBACK=[{"name": "أدهم فرج", "story": "اللهم اغفر لعبدك باسل مؤنس رحمه الله"}, {"name": "يحيى", "story": "كنت في ثانويه عامه وفوسط منا مضغوط كنت بحب اذاكر والقرآن شغال شغلت ليه مقطع من سوره القصص وبعدها سوره إبراهيم وبجد من أحسن القراء اللي تخليك تستشعر معاني الآيات ويرق قلبك لها وبعد كد أخويا وكذا حد كل من سمع باسل تعلق بتلاوته \nرحمك الله يا باسل وأسكنك الفردوس أسأل الله أن يسخر لنا من يدعو لنا عند ملاقاته ♥️"}, {"name": "ياسمين خالد", "story": "_بالنسبالي_ باسل أجمل صوت على الأرض نطق لفظ الجلالة، وأكثر الآيات بصوته خشوعًا هي التي فيها كلمة الله .\nصاحب كل أوقاتي الصعبة .. أجمل من قرأ القصص ونهاياتها وتَدَبرها.. وعلقني بنبي الله موسى وجعلني مداومة على دعاء (ربّ إنّي لما أنزلت إليّ من خيرٍ فقير) .\nبعدت عن الأغاني بسماع القرآن بصوته.\nالله يرحمه ويغفر له ويسكنه فسيح جناته ويجعله في منزلة النبيين والصديقين والشهداء والصالحين وحسن أولئك رفيقا.. الله يصبر أسرته ويجعل أُبي خير الخلف."}, {"name": "بدون إسم.", "story": "لا أتذكر اول مرة سمعته فين لكن كنت بشوف فيديوهات ليه وكنت سمعت رثاء د. أحمد العربي فعرفته وبحثت عنه وعرفت قصته وتلاوات م. باسل رحمه الله تجذب الآذان وتبارك الله التلاوة بحس فيها بالصدق فبقيت أسمع كثير وكنت لما ألاقي فيديوهات أحفظها على الموبايل وبقيت حرفيا بسمعه كل يوم وعملت قناة على الواتساب من شهر أربعة الماضي وبنزل فيها فيديو كل يوم وتبارك الله بشوف في اليوم في الإستوريهات حد ادنى فيديوهين الله يشفع فيه القرآن ويرزقنا الصدق مثله"}, {"name": "بدون اسم", "story": "عرفت م باسل مؤنس بالصدفة المحضة من كام شهر سمعت د أحمد العربي ذكر اسمه جالي فضول اروح ادور عنه ولما عرفت انه توفى تأثرت جداا وبكيت طويلا مع اني والله لا أعرفه ابدا وتأثرت جدا بقراءته وبدروسه وبفضل الله أنشأت دورة بدروسه في تدبر سورة القصص له في الواتس اب بإشراف وشهادات للنساء ومنهم والله من تأثرت به ومازالت الدورة قائمه رحمه الله وغفر الله"}, {"name": "ميار محمود سعد", "story": "انا دائما بسمع تلاوات المشايخ القدامي فقط ومستحيل اسمع حد من جيل الشباب بس سبحان الله في شهر ٦ سنه ٢٠٢٤ كنت بدور عن تكبيرات العيد لقيتها بصوت م. باسل اتأثرت جدا بيها وبحثت عنه ولما عرفت قصته بكيت كتير ودعيتله و قعدت ادور علي قنوات يوتيوب وتيليجرام بتنزل تلاواته ومن يومها وانا بسمعه عشرات المرات يوميا و في سور حفظتها بصوته و بقيت انشر فيديوهاته \nأسأل الله ان يجعل هذه التلاوات ف ميزان حساناته و يسكنه الفردوس الاعلي ❤️🤲🏻"}, {"name": "أدهم فرج", "story": "رحم الله المهندس باسل مؤنس، وغفر له وأسكنه فسيح جناته.\n\nوالله إن من عجيب أمر الدنيا أن هناك أناسًا لم نلتقِ بهم يومًا، ولم تجمعنا بهم معرفة شخصية، ولم نجلس معهم في مجلس، ومع ذلك يترك الله لهم في قلوبنا أثرًا عظيمًا.\n\nلم أعرف الأخ باسل مؤنس معرفة شخصية، ولم يسبق لي أن التقيت به، وإنما عرفته من خلال تلاواته للقرآن الكريم، ومن خلال الدروس والكلمات التي كان ينشرها، فكان لي معه معرفة من نوع آخر؛ معرفة من خلال صوته وهو يتلو كلام الله، ومن خلال ما يصل إلينا من علم وتذكير وموعظة.\n\nوما أعجب هذا الأثر! أن يجلس الإنسان في مكانه، فيفتح مقطعًا لشخص لم يره في حياته، فيسمع منه آيات من كتاب الله، أو يستفيد من درس له، ثم يأتي يوم يعلم فيه أن هذا الإنسان قد رحل عن الدنيا، فيحزن عليه ويدعو له، رغم أنه لم يعرفه يومًا معرفة مباشرة.\n\nوهنا يتأمل المرء في حقيقة هذه الدنيا، وأن الأعمار مهما طالت فهي قصيرة، وأن الإنسان قد يرحل، ولكن تبقى آثاره بعد رحيله، وتظل كلماته وتلاواته وما قدّمه من خير تصل إلى أناس لم يعرفهم، وربما ينتفع بها إنسان بعد وفاته بسنوات.\n\nيا باسل، لم نعرفك في مجالس الدنيا، ولكن عرفناك من خلال م"}, {"name": "بدون اسم", "story": "عن نفسى بحب اسمع للشيوخ القدماء وكان من المستحيل عندى انى اسمع غيرهم من الشيوخ الشباب الجدد ولكن شفت قرائه من قرائات مهندس باسل رحمه الله على الفيس بوك وحسيت ان قلبى ارتاح وتلاوته هاديه وتنقلنى لعالم اخر من الخشوع فرحمه الله وجعل ذلك العمل فى ميزان حسناته وحسناتكم"}, {"name": "طارق المهيلمي", "story": "بتاريخ  (19 - 03 - 1447 هـ):\nعن أخي باسل مؤنس رحمه الله:\n- ما زال هذا الأمر يشغلني كثيرًا وهو : كيف يهدي الله عباده ويتفضل عليهم!\nفأنا لا أنبهر أبدًا بذات الأشخاص وإنما أتعجب ويقف عقلي متحيرًا وقلبي راجيًا من فضل الله على عباده وهدايته لهم!\n- سورة القصص بصوت باسل رحمه الله عجيبة والله، والله لن أبالغ إن قلت أني في حياتي لم أسمع تلاوة لأي سورة أدخلتني في صلب مواضيع السورة وهداياتها مثل هذه التلاوة لهذه السورة.\nوأنا لا أتعجب لا من صوت باسل ولا من خشوعه وإتقانه وتدبره الأيات، \nبل أتعجب من فضل الله على عباده، فما زال هذا الأمر يشغلني منذ وفاة باسل...كيف هدى الله بكتابه عباده، كيف رفعهم به!\nكيف قسم الله رحمته على عباده، كيف قسم الله أعمال عباده، كم تبلغ رحمة الله!.\n- وفي باسل أتفكر: كيف صبره الله على تعلم القرآن، كيف صبره على تعليمه، كيف صبره على فهمه، على نشره، على الدعوة به وإليه، كيف كيف!\nكم يبلغ فضل الله على عبده!!\nكيف حفظ عليه قلبه في حياته ثم قبضه ونشر عمله!.\n- والله أنا ما رأيت - في حياتي - أحدًا مات وبقي ذكره يوميًا على مواقع التواصل كباسل رحمه الله!.\n- وذكر باسل لا يغيب عني أذكره ف"}];
+cache=FALLBACK;
 function load(){
- if(cache){render(cache);return;}
  if(loading)return;loading=true;
- fetch(DATA,{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
-  var j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-  var rows=(j.table&&j.table.rows)||[],out=[],seen={};
-  rows.forEach(function(r){var c=r.c||[];var v=function(i){return c[i]&&c[i].v!=null?String(c[i].v).trim():'';};
-   if(v(0)==='الوقت'&&v(2)==='القصة')return;
-   var key=v(1)+'\n'+v(2);if(v(2)&&!seen[key]){seen[key]=1;out.push({name:v(1),story:v(2)});}});
-  cache=out.reverse().slice(0,30);render(cache);
- }).catch(function(){cache=[];render(cache);}).then(function(){loading=false;});
+ var attempt=function(n){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort();},12000):null;
+  fetch(DATA,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){
+   var j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+   var rows=(j.table&&j.table.rows)||[],out=[],seen={};
+   rows.forEach(function(r){var c=r.c||[];var v=function(i){return c[i]&&c[i].v!=null?String(c[i].v).trim():'';};
+    if(v(0)==='الوقت'&&v(2)==='القصة')return;
+    var key=v(1)+'\n'+v(2);if(v(2)&&!seen[key]){seen[key]=1;out.push({name:v(1),story:v(2)});}});
+   if(out.length){cache=out.reverse().slice(0,30);render(cache);}
+   loading=false;
+  }).catch(function(){if(timer)clearTimeout(timer);if(n<3){setTimeout(function(){attempt(n+1);},1500*n);}else{loading=false;render(cache);}});
+ };
+ attempt(1);
 }
 
 function openStory(){
@@ -645,7 +652,7 @@ function place(){
  for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim()==='قنوات تيليجرام'){target=hs[i].closest('section');break;}}
  if(!target||!target.parentNode)return;
  target.parentNode.insertBefore(build(),target.nextSibling);
- load();
+ render(cache);load();
 }
 new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
 place();
