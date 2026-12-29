@@ -575,10 +575,10 @@ function load(){
  if(loading)return;loading=true;
  fetch(DATA,{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
   var j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-  var rows=(j.table&&j.table.rows)||[],out=[];
+  var rows=(j.table&&j.table.rows)||[],out=[],seen={};
   rows.forEach(function(r){var c=r.c||[];var v=function(i){return c[i]&&c[i].v!=null?String(c[i].v).trim():'';};
    if(v(0)==='الوقت'&&v(2)==='القصة')return;
-   if(v(2))out.push({name:v(1),story:v(2)});});
+   var key=v(1)+'\n'+v(2);if(v(2)&&!seen[key]){seen[key]=1;out.push({name:v(1),story:v(2)});}});
   cache=out.reverse().slice(0,30);render(cache);
  }).catch(function(){cache=[];render(cache);}).then(function(){loading=false;});
 }
