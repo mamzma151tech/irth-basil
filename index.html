@@ -992,5 +992,211 @@ function init(){if(document.getElementById('irth-theme-toggle'))return;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<script>
+/* مواقيت الصلاة — كارت صغير أعلى صفحة أدعية وأذكار.
+   المرجع في طريقة الحساب: timesprayer.com (الهيئة العامة المصرية للمساحة:
+   الفجر 19.5°، العشاء 17.5°، العصر شافعي) — اتحقق منها على القاهرة. */
+(function(){
+'use strict';
+var ADHAN='https://raw.githubusercontent.com/mamzma151tech/irth-basil-audio/main/adhan.mp3';
+/* [الاسم, خط العرض, خط الطول, المنطقة الزمنية, زاوية الفجر, زاوية العشاء أو '90m'] */
+var CITIES=[
+['القاهرة',30.05,31.25,'Africa/Cairo',19.5,17.5],['الجيزة',30.01,31.21,'Africa/Cairo',19.5,17.5],
+['الإسكندرية',31.2001,29.9187,'Africa/Cairo',19.5,17.5],['المنصورة',31.04,31.38,'Africa/Cairo',19.5,17.5],
+['طنطا',30.79,31.00,'Africa/Cairo',19.5,17.5],['الزقازيق',30.59,31.50,'Africa/Cairo',19.5,17.5],
+['الإسماعيلية',30.60,32.27,'Africa/Cairo',19.5,17.5],['بورسعيد',31.27,32.30,'Africa/Cairo',19.5,17.5],
+['السويس',29.97,32.55,'Africa/Cairo',19.5,17.5],['الفيوم',29.31,30.84,'Africa/Cairo',19.5,17.5],
+['بني سويف',29.07,31.10,'Africa/Cairo',19.5,17.5],['المنيا',28.11,30.75,'Africa/Cairo',19.5,17.5],
+['أسيوط',27.18,31.18,'Africa/Cairo',19.5,17.5],['سوهاج',26.56,31.69,'Africa/Cairo',19.5,17.5],
+['قنا',26.16,32.72,'Africa/Cairo',19.5,17.5],['الأقصر',25.69,32.64,'Africa/Cairo',19.5,17.5],
+['أسوان',24.09,32.90,'Africa/Cairo',19.5,17.5],['الغردقة',27.26,33.81,'Africa/Cairo',19.5,17.5],
+['شرم الشيخ',27.92,34.33,'Africa/Cairo',19.5,17.5],['مرسى مطروح',31.35,27.24,'Africa/Cairo',19.5,17.5],
+['دمياط',31.42,31.81,'Africa/Cairo',19.5,17.5],['كفر الشيخ',31.11,30.94,'Africa/Cairo',19.5,17.5],
+['بنها',30.47,31.18,'Africa/Cairo',19.5,17.5],['شبين الكوم',30.55,31.01,'Africa/Cairo',19.5,17.5],
+['دمنهور',31.04,30.47,'Africa/Cairo',19.5,17.5],['العريش',31.13,33.80,'Africa/Cairo',19.5,17.5],
+['مكة المكرمة',21.42,39.82,'Asia/Riyadh',18.5,'90m'],['المدينة المنورة',24.47,39.61,'Asia/Riyadh',18.5,'90m'],
+['الرياض',24.71,46.68,'Asia/Riyadh',18.5,'90m'],['جدة',21.49,39.19,'Asia/Riyadh',18.5,'90m'],
+['الدوحة',25.29,51.53,'Asia/Qatar',18,'90m'],['الكويت',29.38,47.99,'Asia/Kuwait',18,17.5],
+['دبي',25.20,55.27,'Asia/Dubai',18.2,18.2],['أبوظبي',24.45,54.38,'Asia/Dubai',18.2,18.2],
+['مسقط',23.59,58.41,'Asia/Muscat',18,18],['المنامة',26.23,50.59,'Asia/Bahrain',18,17.5],
+['عمّان',31.95,35.93,'Asia/Amman',18,18],['القدس',31.77,35.21,'Asia/Hebron',18,18],
+['دمشق',33.51,36.29,'Asia/Damascus',19.5,17.5],['بيروت',33.89,35.50,'Asia/Beirut',19.5,17.5],
+['بغداد',33.31,44.36,'Asia/Baghdad',18,17],['الخرطوم',15.50,32.56,'Africa/Khartoum',19.5,17.5],
+['طرابلس',32.90,13.19,'Africa/Tripoli',18,17],['تونس',36.81,10.18,'Africa/Tunis',18,17],
+['الجزائر',36.75,3.06,'Africa/Algiers',18,17],['الرباط',34.02,-6.84,'Africa/Casablanca',19,17],
+['إسطنبول',41.01,28.98,'Europe/Istanbul',18,17]];
+var NAMES=['الفجر','الظهر','العصر','المغرب','العشاء'];
+function city(){var n='القاهرة';try{n=localStorage.getItem('irth-prayer-city')||n;}catch(e){}
+ for(var i=0;i<CITIES.length;i++)if(CITIES[i][0]===n)return CITIES[i];return CITIES[0];}
+function fix(a,n){return a-n*Math.floor(a/n);}
+function sun(jd){var d=jd-2451545,g=fix(357.529+0.98560028*d,360),q=fix(280.459+0.98564736*d,360);
+ var L=fix(q+1.915*Math.sin(g*Math.PI/180)+0.020*Math.sin(2*g*Math.PI/180),360),e=23.439-0.00000036*d;
+ var RA=fix(Math.atan2(Math.cos(e*Math.PI/180)*Math.sin(L*Math.PI/180),Math.cos(L*Math.PI/180))*180/Math.PI/15,24);
+ return [Math.asin(Math.sin(e*Math.PI/180)*Math.sin(L*Math.PI/180))*180/Math.PI,q/15-RA];}
+function julian(y,m,dd){if(m<=2){y--;m+=12;}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+ return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+dd+B-1524.5;}
+function tzOffset(tz,date){try{
+ var s=new Date(date.toLocaleString('en-US',{timeZone:tz}));
+ return Math.round((s-date)/3600000*2)/2;}catch(e){return 2;}}
+function calc(c,y,m,dd){
+ var lat=c[1],lng=c[2],tz=tzOffset(c[3],new Date(Date.UTC(y,m-1,dd,12)));
+ var j=julian(y,m,dd)-lng/360;
+ function mid(t){return fix(12-sun(j+t/24)[1],24);}
+ function angle(a,t,dir){var decl=sun(j+t/24)[0];
+  var x=(-Math.sin(a*Math.PI/180)-Math.sin(decl*Math.PI/180)*Math.sin(lat*Math.PI/180))/
+        (Math.cos(decl*Math.PI/180)*Math.cos(lat*Math.PI/180));
+  x=Math.max(-1,Math.min(1,x));return mid(t)+dir*(Math.acos(x)*180/Math.PI/15);}
+ function asr(t){var decl=sun(j+t/24)[0];
+  var a=-Math.atan(1/(1+Math.tan(Math.abs(lat-decl)*Math.PI/180)))*180/Math.PI;
+  return angle(a,t,1);}
+ var T=[5,12,13,18,18];
+ for(var k=0;k<3;k++){
+  T=[angle(c[4],T[0],-1),mid(T[1]),asr(T[2]),angle(0.833,T[3],1),
+     c[5]==='90m'?angle(0.833,T[3],1)+1.5:angle(c[5],T[4],1)];}
+ return T.map(function(t){return fix(t+tz-lng/15,24);});
+}
+function cityNow(c){try{
+ var p=new Intl.DateTimeFormat('en-GB',{timeZone:c[3],year:'numeric',month:'2-digit',day:'2-digit',
+  hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());
+ var o={};p.forEach(function(x){o[x.type]=+x.value;});
+ if(o.hour===24)o.hour=0;return o;
+}catch(e){var d=new Date();return{year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate(),
+ hour:d.getHours(),minute:d.getMinutes(),second:d.getSeconds()};}}
+function fmt(t){t=fix(t+0.5/60,24);var h=Math.floor(t),mi=Math.floor((t-h)*60);
+ var ap=h<12?'ص':'م',h12=h%12||12;return h12+':'+('0'+mi).slice(-2)+' '+ap;}
+function state(){
+ var c=city(),n=cityNow(c),now=n.hour+n.minute/60+n.second/3600;
+ var T=calc(c,n.year,n.month,n.day),next=-1;
+ for(var i=0;i<5;i++)if(T[i]>now){next=i;break;}
+ var diff,nextT;
+ if(next<0){var tmr=new Date(Date.UTC(n.year,n.month-1,n.day)+864e5);
+  nextT=calc(c,tmr.getUTCFullYear(),tmr.getUTCMonth()+1,tmr.getUTCDate())[0];
+  next=0;diff=nextT+24-now;}
+ else{nextT=T[next];diff=nextT-now;}
+ return{c:c,n:n,now:now,T:T,next:next,nextT:nextT,diff:diff};
+}
+function el(tag,css,text){var e=document.createElement(tag);if(css)e.style.cssText=css;
+ if(text!=null)e.textContent=text;return e;}
+function light(){return document.documentElement.getAttribute('data-theme')==='light';}
+var timer=null;
+function buildCard(){
+ var L=light();
+ var ink=L?'#3a2f16':'#f3ead8',mut=L?'#6b5a33':'#9db3a8',gold=L?'#8a6d1f':'#e9c883';
+ var card=el('div','margin-bottom:18px;border:1.5px solid rgba(201,168,106,.55);border-radius:22px;'+
+  'padding:16px;background:linear-gradient(160deg,rgba(201,168,106,.16),rgba(201,168,106,.04));'+
+  'box-shadow:0 0 24px rgba(201,168,106,.16);text-align:center');
+ card.id='prayer-card';
+ var row=el('div','display:flex;justify-content:space-between;align-items:center;gap:8px');
+ row.appendChild(el('div','color:'+mut+';font-size:14px;font-weight:700','🕌 مواقيت الصلاة — الصلاة الجاية'));
+ var sel=el('select','background:transparent;color:'+gold+';border:1.5px solid rgba(201,168,106,.55);'+
+  'border-radius:999px;padding:4px 10px;font-family:inherit;font-size:14px;font-weight:700;max-width:46%');
+ sel.setAttribute('aria-label','اختيار المدينة');
+ CITIES.forEach(function(c){var o=el('option','',c[0]);o.value=c[0];sel.appendChild(o);});
+ sel.value=city()[0];
+ sel.onchange=function(){try{localStorage.setItem('irth-prayer-city',sel.value);}catch(e){}paint();};
+ row.appendChild(sel);card.appendChild(row);
+ var big=el('div','font-size:34px;font-weight:800;color:'+ink+';margin-top:8px;line-height:1.3');
+ var count=el('div','color:'+mut+';font-size:15px;margin-top:2px');
+ card.appendChild(big);card.appendChild(count);
+ var times=el('div','display:flex;justify-content:space-between;margin-top:14px;text-align:center');
+ var cells=NAMES.map(function(nm){
+  var d=el('div','flex:1');
+  d.appendChild(el('div','font-size:13px;color:'+mut,nm));
+  var t=el('div','font-size:14.5px;font-weight:800;color:'+ink+';margin-top:3px;white-space:nowrap');
+  d.appendChild(t);times.appendChild(d);return{t:t,n:d.firstChild};});
+ card.appendChild(times);
+ /* تنبيه الأذان */
+ var tg=el('div','margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;'+
+  'background:rgba(127,127,127,.10);border-radius:14px;padding:10px 14px;text-align:right');
+ var lbl=el('div','font-size:14.5px;line-height:1.6;color:'+ink);
+ lbl.innerHTML='تنبيه الأذان<br><span style="color:'+mut+';font-size:12.5px">بصوت م. باسل رحمه الله — وانت فاتح المنصة</span>';
+ tg.appendChild(lbl);
+ var sw=el('button','width:54px;height:31px;border-radius:999px;border:none;cursor:pointer;flex:none;'+
+  'position:relative;transition:background .2s;font-family:inherit');
+ sw.type='button';sw.setAttribute('aria-label','تنبيه الأذان');
+ var knob=el('span','position:absolute;top:3.5px;width:24px;height:24px;border-radius:50%;'+
+  'background:#fff;transition:inset-inline-start .2s;box-shadow:0 1px 4px rgba(0,0,0,.35)');
+ sw.appendChild(knob);tg.appendChild(sw);card.appendChild(tg);
+ function adhanOn(){try{return localStorage.getItem('irth-prayer-adhan')==='1';}catch(e){return false;}}
+ function paintSw(){var on=adhanOn();
+  sw.style.background=on?'#c9a86a':'rgba(127,127,127,.45)';
+  knob.style.insetInlineStart=on?'3.5px':'26.5px';}
+ sw.onclick=function(){
+  var on=!adhanOn();
+  try{localStorage.setItem('irth-prayer-adhan',on?'1':'0');}catch(e){}
+  paintSw();
+  if(on&&'Notification'in window&&Notification.permission==='default'){
+   try{Notification.requestPermission();}catch(e){}}
+ };
+ paintSw();
+ var btn=el('button','margin-top:12px;width:100%;padding:11px;border-radius:999px;border:none;cursor:pointer;'+
+  'font-family:inherit;font-size:15.5px;font-weight:800;color:#241a00;'+
+  'background:linear-gradient(135deg,#b8860b,#f6d47c)','أذكار ما بعد الصلاة');
+ btn.type='button';
+ btn.onclick=function(){
+  var tabs=document.querySelectorAll('#azkar-page button');
+  for(var i=0;i<tabs.length;i++)if(tabs[i].textContent==='باقي الأذكار'){tabs[i].click();break;}
+  setTimeout(function(){
+   var inp=document.querySelector('#azkar-page input[type="search"]');
+   if(inp){inp.value='الأذكار بعد السلام من الصلاة';
+    inp.dispatchEvent(new Event('input',{bubbles:true}));}
+   var det=document.querySelector('#azkar-page details');
+   if(det)det.scrollIntoView({behavior:'smooth',block:'start'});
+  },60);
+ };
+ card.appendChild(btn);
+ function paint(){
+  var s=state();
+  big.innerHTML='';
+  big.appendChild(document.createTextNode(NAMES[s.next]+' '));
+  var sp=el('span','color:'+gold,fmt(s.nextT));big.appendChild(sp);
+  var mins=Math.max(0,Math.round(s.diff*60)),h=Math.floor(mins/60),mi=mins%60;
+  var hw=h===1?'ساعة':h===2?'ساعتين':h+' ساعات';
+  var mw=mi===1?'دقيقة':mi===2?'دقيقتين':mi<=10?mi+' دقائق':mi+' دقيقة';
+  count.textContent='باقي عليها '+((h&&mi)?hw+' و'+mw:h?hw:mi?mw:'أقل من دقيقة');
+  s.T.forEach(function(t,i){cells[i].t.textContent=fmt(t);
+   var on=i===s.next;
+   cells[i].t.style.color=on?gold:ink;cells[i].n.style.color=on?gold:mut;});
+ }
+ paint();
+ if(timer)clearInterval(timer);
+ timer=setInterval(function(){
+  if(!document.getElementById('prayer-card')){clearInterval(timer);timer=null;return;}
+  paint();
+ },20000);
+ return card;
+}
+function sync(){
+ var page=document.getElementById('azkar-page');
+ if(!page||document.getElementById('prayer-card'))return;
+ var inner=page.firstChild;if(!inner)return;
+ /* بعد العنوان مباشرة، قبل دعاء اليوم */
+ inner.insertBefore(buildCard(),inner.children[1]||null);
+}
+setInterval(sync,600);sync();
+/* تنبيه الأذان وانت فاتح المنصة */
+var audio=null;
+setInterval(function(){
+ try{
+  if(localStorage.getItem('irth-prayer-adhan')!=='1')return;
+  var s=state();
+  for(var i=0;i<5;i++){
+   var passed=(s.now-s.T[i])*60;
+   if(passed>=0&&passed<2){
+    var key='irth-prayer-fired-'+s.n.year+'-'+s.n.month+'-'+s.n.day+'-'+i+'-'+s.c[0];
+    if(localStorage.getItem(key))continue;
+    localStorage.setItem(key,'1');
+    if('Notification'in window&&Notification.permission==='granted'){
+     try{new Notification('حان الآن وقت صلاة '+NAMES[i]+' 🕌',
+      {body:'في '+s.c[0]+' — تقبل الله منا ومنكم',icon:'./icon-192.png'});}catch(e){}
+    }
+    if(!audio)audio=new Audio(ADHAN);
+    audio.currentTime=0;var p=audio.play();if(p&&p.catch)p.catch(function(){});
+   }
+  }
+ }catch(e){}
+},20000);
+})();
+</script>
 </body>
 </html>
