@@ -1,8 +1,9 @@
 {
- "versionCode": 8,
- "versionName": "1.7",
+ "versionCode": 9,
+ "versionName": "1.8",
  "apkUrl": "https://irth-basil.vercel.app/irth-basil-prayer.apk",
- "sha256": "10868410430b1312c4ec6471e8355b1c91696548d51893aa6e6346057b2dc872",
+ "sha256": "74dcd10260c8a86d19add0d1d7902b8402ed8f8b372c5c1f53ff79a064b6ead7",
  "size": 3511067,
- "notes": "التحقق من التحديث بقى كل مرة تفتح التطبيق، وفيه زرار «التحقق من التحديث»"
+ "notes": "تحديث تجريبي 🤍 نسخة 1.8",
+ "releaseType": "test"
 }
