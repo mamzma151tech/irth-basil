@@ -1,9 +1,9 @@
 {
- "versionCode": 9,
- "versionName": "1.8",
+ "versionCode": 10,
+ "versionName": "1.9",
  "apkUrl": "https://irth-basil.vercel.app/irth-basil-prayer.apk",
- "sha256": "74dcd10260c8a86d19add0d1d7902b8402ed8f8b372c5c1f53ff79a064b6ead7",
+ "sha256": "7ff72df91a83f1e982455b20f3392ace8b448508ba8bc3465416799f6da40a66",
  "size": 3511067,
- "notes": "تحديث تجريبي 🤍 نسخة 1.8",
- "releaseType": "test"
+ "notes": "🤍 نسخة 1.9",
+ "releaseType": "stable"
 }
