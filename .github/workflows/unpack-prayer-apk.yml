@@ -1,0 +1,19 @@
+name: unpack-prayer-apk
+on:
+  push:
+    paths: ['irth-basil-prayer-apk.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o irth-basil-prayer-apk.zip
+          rm irth-basil-prayer-apk.zip .github/workflows/unpack-prayer-apk.yml
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m "Add permanent prayer app APK download"
+          git push
