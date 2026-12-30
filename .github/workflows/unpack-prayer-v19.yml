@@ -1,0 +1,19 @@
+name: unpack-prayer-v19
+on:
+  push:
+    paths: ['irth-basil-prayer-v19.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o irth-basil-prayer-v19.zip
+          rm irth-basil-prayer-v19.zip .github/workflows/unpack-prayer-v19.yml
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m "Prayer app v1.9 clean, no automatic update notice"
+          git push
