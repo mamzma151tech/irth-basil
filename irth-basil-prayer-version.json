@@ -1,8 +1,8 @@
 {
- "versionCode": 5,
- "versionName": "1.4",
+ "versionCode": 6,
+ "versionName": "1.5",
  "apkUrl": "https://irth-basil.vercel.app/irth-basil-prayer.apk",
- "sha256": "8ec5ed3c62edee9f3313b10323dc147232b77c7a6fef97a816d2d5d72565950e",
+ "sha256": "f61273ec3abccd2a53e923e65df38f60e4d151865ed2acbdbe9f83c99bb3d5c8",
  "size": 3511067,
- "notes": "التحديث من داخل التطبيق"
+ "notes": "تنبيه لطيف لتشغيل الأذان في الخلفية"
 }
