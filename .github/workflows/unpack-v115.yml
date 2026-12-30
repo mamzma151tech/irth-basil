@@ -1,0 +1,29 @@
+name: Unpack v115
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'irth-basil-v115-vercel-index-sw.zip'
+      - '.github/workflows/unpack-v115.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack v115 index and service worker
+        run: |
+          rm -rf /tmp/irth-v115
+          mkdir -p /tmp/irth-v115
+          unzip -o irth-basil-v115-vercel-index-sw.zip -d /tmp/irth-v115
+          cp /tmp/irth-v115/index.html index.html
+          cp /tmp/irth-v115/sw.js sw.js
+          rm -f irth-basil-v115-vercel-index-sw.zip .github/workflows/unpack-v115.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js irth-basil-v115-vercel-index-sw.zip .github/workflows/unpack-v115.yml
+          git commit -m "Publish v115 index and sw"
+          git push
