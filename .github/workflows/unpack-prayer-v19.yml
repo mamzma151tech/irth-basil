@@ -1,5 +1,6 @@
 name: unpack-prayer-v19
 on:
+  workflow_dispatch:
   push:
     paths: ['irth-basil-prayer-v19.zip']
 permissions:
@@ -9,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - run: |
           unzip -o irth-basil-prayer-v19.zip
           rm irth-basil-prayer-v19.zip .github/workflows/unpack-prayer-v19.yml
@@ -16,4 +19,5 @@ jobs:
           git config user.email github-actions[bot]@users.noreply.github.com
           git add -A
           git commit -m "Prayer app v1.9 clean, no automatic update notice"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
