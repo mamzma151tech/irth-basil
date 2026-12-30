@@ -1,0 +1,19 @@
+name: unpack-prayer-v15
+on:
+  push:
+    paths: ['irth-basil-prayer-v15.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o irth-basil-prayer-v15.zip
+          rm irth-basil-prayer-v15.zip .github/workflows/unpack-prayer-v15.yml
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m "Prayer app v1.5 battery guidance"
+          git push
