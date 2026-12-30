@@ -1,6 +1,6 @@
-const CACHE='thikra-pwa-flat-v115';
+const CACHE='thikra-pwa-flat-v116';
 const AUDIO_CACHE='thikra-audio-v1';
-const ASSETS=['./','./index.html','./manifest.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const ASSETS=['./','./index.html','./manifest.json','./manifest.webmanifest','./icon-192.png?v=116','./icon-512.png?v=116','./icon-maskable-512.png?v=116'];
 /* v66: the SW must NOT intercept MP3 streaming. Intercepting every media
    request (async cache lookup, then fetch(request) with Range) stalls or
    aborts playback on mobile Chrome/PWA even though desktop works and the
