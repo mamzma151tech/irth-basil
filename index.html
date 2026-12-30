@@ -1098,7 +1098,7 @@ function buildCard(){
  sel.setAttribute('aria-label','اختيار المدينة');
  CITIES.forEach(function(c){var o=el('option','',c[0]);o.value=c[0];sel.appendChild(o);});
  sel.value=city()[0];
- sel.onchange=function(){try{localStorage.setItem('irth-prayer-city',sel.value);}catch(e){}paint();};
+ sel.onchange=function(){try{localStorage.setItem('irth-prayer-city',sel.value);}catch(e){}paint();syncPush(false);};
  row.appendChild(sel);card.appendChild(row);
  var big=el('div','font-size:34px;font-weight:800;color:'+ink+';margin-top:8px;line-height:1.3');
  var count=el('div','color:'+mut+';font-size:15px;margin-top:2px');
@@ -1122,6 +1122,63 @@ function buildCard(){
  var knob=el('span','position:absolute;top:3.5px;width:24px;height:24px;border-radius:50%;'+
   'background:#fff;transition:inset-inline-start .2s;box-shadow:0 1px 4px rgba(0,0,0,.35)');
  sw.appendChild(knob);tg.appendChild(sw);card.appendChild(tg);
+ /* إشعارات الصلاة برا المنصة — اختيارية ومقفولة أصلًا، حسب المدينة المحفوظة */
+ var pg=el('div','margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;'+
+  'background:rgba(127,127,127,.10);border-radius:14px;padding:10px 14px;text-align:right');
+ var plbl=el('div','font-size:14.5px;line-height:1.6;color:'+ink);
+ plbl.innerHTML='إشعارات الصلاة<br><span style="color:'+mut+';font-size:12.5px">برا المنصة — اختيارية، حسب مدينتك</span>';
+ pg.appendChild(plbl);
+ var psel=el('select','background:transparent;color:'+gold+';border:1.5px solid rgba(201,168,106,.55);'+
+  'border-radius:999px;padding:5px 10px;font-family:inherit;font-size:13.5px;font-weight:700;max-width:52%');
+ psel.setAttribute('aria-label','إشعارات الصلاة');
+ [['off','مقفولة'],['before','قبلها بـ10 دقائق'],['at','عند الأذان'],['both','الاتنين']].forEach(function(o){
+  var op=el('option','',o[1]);op.value=o[0];psel.appendChild(op);});
+ function pushMode(){try{var v=localStorage.getItem('irth-prayer-push');
+  return (v==='before'||v==='at'||v==='both')?v:'off';}catch(e){return 'off';}}
+ psel.value=pushMode();
+ pg.appendChild(psel);card.appendChild(pg);
+ var pnote=el('div','display:none;margin-top:8px;font-size:12.5px;color:'+mut);
+ card.appendChild(pnote);
+ function cityCode(){var n=city()[0];
+  for(var i=0;i<CITIES.length;i++)if(CITIES[i][0]===n)return 'c'+i;return 'c0';}
+ function syncPush(ask){
+  var mode=pushMode();
+  if(!window.OneSignalDeferred)return;
+  window.OneSignalDeferred.push(async function(OneSignal){
+   try{
+    if(mode==='off'){
+     OneSignal.User.removeTags(['prayer_city','prayer_before','prayer_at']);
+     return;
+    }
+    var wasIn=!!(OneSignal.User.PushSubscription&&OneSignal.User.PushSubscription.optedIn);
+    if(ask){
+     var ok=await OneSignal.Notifications.requestPermission();
+     if(!ok&&Notification.permission!=='granted'){
+      try{localStorage.setItem('irth-prayer-push','off');}catch(e){}
+      psel.value='off';
+      pnote.textContent='الإشعارات مقفولة من المتصفح، فعّلها من إعدادات الموقع لو حابب توصلك.';
+      pnote.style.display='block';return;
+     }
+     await OneSignal.User.PushSubscription.optIn();
+    }else if(!wasIn){return;}
+    pnote.style.display='none';
+    var tags={prayer_city:cityCode()};
+    if(mode==='before'||mode==='both')tags.prayer_before='1';
+    if(mode==='at'||mode==='both')tags.prayer_at='1';
+    if(ask&&!wasIn)tags.prayer_only='1';
+    OneSignal.User.addTags(tags);
+    var rm=[];
+    if(!(mode==='before'||mode==='both'))rm.push('prayer_before');
+    if(!(mode==='at'||mode==='both'))rm.push('prayer_at');
+    if(rm.length)OneSignal.User.removeTags(rm);
+   }catch(e){}
+  });
+ }
+ psel.onchange=function(){
+  try{localStorage.setItem('irth-prayer-push',psel.value);}catch(e){}
+  syncPush(psel.value!=='off');
+ };
+ syncPush(false);
  function adhanOn(){try{return localStorage.getItem('irth-prayer-adhan')==='1';}catch(e){return false;}}
  function paintSw(){var on=adhanOn();
   sw.style.background=on?'#c9a86a':'rgba(127,127,127,.45)';
