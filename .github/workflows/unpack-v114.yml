@@ -1,0 +1,31 @@
+name: Unpack fixed v114
+on:
+  push:
+    paths:
+      - 'irth-basil-v114-vercel-index-sw.zip'
+      - '.github/workflows/unpack-v114.yml'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v114 index and sw only
+        run: |
+          set -e
+          rm -rf /tmp/pkg && mkdir /tmp/pkg
+          unzip -q irth-basil-v114-vercel-index-sw.zip -d /tmp/pkg
+          ls -R /tmp/pkg
+          test "$(find /tmp/pkg -type f | wc -l)" = "2"
+          cp /tmp/pkg/index.html ./index.html
+          cp /tmp/pkg/sw.js ./sw.js
+          rm irth-basil-v114-vercel-index-sw.zip
+          rm .github/workflows/unpack-v114.yml
+          grep -q "v114" sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "Publish fixed v114 index and sw"
+          git push
