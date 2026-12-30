@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إرث باسل — مواقيت الصلاة</title>
+<meta name="description" content="تطبيق مواقيت الصلاة والعدّاد، مع أذان اختياري بصوت م. باسل مؤنس رحمه الله">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#071a14;color:#f5edd8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{max-width:430px;width:100%;text-align:center;background:#0b2a20;border:1px solid #c9a45c;border-radius:24px;padding:28px 22px}
+img{width:110px;height:110px;border-radius:24px}
+h1{color:#e8c87e;font-size:26px;margin:14px 0 4px}
+.sub{color:#cfc4a6;margin:0 0 18px;line-height:1.8}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;font-size:18px;font-weight:700;text-decoration:none;margin:10px 0;border:1px solid #c9a45c;cursor:pointer}
+.gold{background:#e8c87e;color:#241a05}
+.ghost{background:transparent;color:#f5edd8}
+.note{background:#071a14;border:1px solid #36594b;border-radius:14px;padding:12px;line-height:1.9;color:#e9dfc4;display:none}
+.small{color:#a99f83;font-size:14px;line-height:1.8}
+</style>
+</head>
+<body>
+<main class="card">
+<img src="icon-512.png" alt="إرث باسل">
+<h1>إرث باسل — مواقيت الصلاة</h1>
+<p class="sub">الصلاة الجاية والعدّاد على شاشتك 🤍<br>مع أذان اختياري بصوت م. باسل مؤنس رحمه الله</p>
+<div class="note" id="fbNote">لو التحميل ما بدأش من جوه فيسبوك، دوس على الثلاث نقط <b>⋯</b> فوق واختار <b>فتح في المتصفح</b>، أو دوس الزرار اللي تحت.</div>
+<a class="btn gold" href="irth-basil-prayer.apk" download>تحميل التطبيق</a>
+<a class="btn ghost" id="externalBtn" href="intent://irth-basil.vercel.app/prayer.html#Intent;scheme=https;package=com.android.chrome;end">فتح في المتصفح الخارجي</a>
+<button class="btn ghost" id="copyBtn" type="button">نسخ رابط التحميل</button>
+<p class="small" id="copyMsg"></p>
+<p class="small">بعد التحميل دوس على الملف وثبّته، ولو الموبايل طلب السماح بالتثبيت اسمح له مرة واحدة.</p>
+<p class="small"><a href="./" style="color:#e8c87e">منصة إرث باسل</a></p>
+</main>
+<script>
+var ua=navigator.userAgent||"";
+if(/FBAN|FBAV|Instagram|Messenger/i.test(ua)){document.getElementById("fbNote").style.display="block";}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var link="https://irth-basil.vercel.app/prayer.html";
+  function done(){document.getElementById("copyMsg").textContent="اتنسخ الرابط 🤍 الصقه في المتصفح بره فيسبوك.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){prompt("انسخ الرابط:",link);});}
+  else{prompt("انسخ الرابط:",link);}
+});
+</script>
+</body>
+</html>
