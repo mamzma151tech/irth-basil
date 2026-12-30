@@ -1,8 +1,8 @@
 {
- "versionCode": 7,
- "versionName": "1.6",
+ "versionCode": 8,
+ "versionName": "1.7",
  "apkUrl": "https://irth-basil.vercel.app/irth-basil-prayer.apk",
- "sha256": "20041b249d2bf5d96bee79633ff4cddc9ab782b868e5680754617e1f267ebc60",
+ "sha256": "10868410430b1312c4ec6471e8355b1c91696548d51893aa6e6346057b2dc872",
  "size": 3511067,
- "notes": "تحديث تجريبي: تنبيه البطارية أوضح عشان الأذان يوصل في وقته"
+ "notes": "التحقق من التحديث بقى كل مرة تفتح التطبيق، وفيه زرار «التحقق من التحديث»"
 }
