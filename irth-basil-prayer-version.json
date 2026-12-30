@@ -1,8 +1,8 @@
 {
- "versionCode": 6,
- "versionName": "1.5",
+ "versionCode": 7,
+ "versionName": "1.6",
  "apkUrl": "https://irth-basil.vercel.app/irth-basil-prayer.apk",
- "sha256": "f61273ec3abccd2a53e923e65df38f60e4d151865ed2acbdbe9f83c99bb3d5c8",
+ "sha256": "20041b249d2bf5d96bee79633ff4cddc9ab782b868e5680754617e1f267ebc60",
  "size": 3511067,
- "notes": "تنبيه لطيف لتشغيل الأذان في الخلفية"
+ "notes": "تحديث تجريبي: تنبيه البطارية أوضح عشان الأذان يوصل في وقته"
 }
