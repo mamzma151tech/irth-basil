@@ -1,9 +1,9 @@
 {
- "versionCode": 11,
- "versionName": "1.10",
+ "versionCode": 12,
+ "versionName": "1.11",
  "apkUrl": "https://irth-basil.vercel.app/irth-basil-prayer.apk",
- "sha256": "43c5cf5dfb707ceaf72cba6034546926a7c44295a0d2ea5a25e0254489ca9524",
+ "sha256": "1b993e2e9d790eaf60e65538ff2d97e1dd5c33b64f48b109463066fca69548b0",
  "size": 3511067,
- "notes": "🤍 نسخة 1.10 — إصلاح أذان باسل",
+ "notes": "🤍 نسخة 1.11 — تنبيه التحديث يظهر لوحده",
  "releaseType": "stable"
 }
