@@ -1,0 +1,23 @@
+name: unpack-prayer-v113
+on:
+  push:
+    paths:
+      - 'irth-basil-prayer-v113.zip'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack prayer v1.13
+        run: |
+          set -e
+          unzip -o irth-basil-prayer-v113.zip -d .
+          rm -f irth-basil-prayer-v113.zip
+          rm -f .github/workflows/unpack-prayer-v113.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish prayer app v1.13" || exit 0
+          git push
