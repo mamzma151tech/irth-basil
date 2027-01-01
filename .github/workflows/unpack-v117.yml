@@ -1,0 +1,24 @@
+name: unpack-v117
+on:
+  push:
+    paths:
+      - 'irth-basil-v117-vercel-upload.zip'
+      - '.github/workflows/unpack-v117.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack v117
+        run: |
+          set -e
+          unzip -o irth-basil-v117-vercel-upload.zip
+          rm -f irth-basil-v117-vercel-upload.zip .github/workflows/unpack-v117.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Publish v117"
+          git push
