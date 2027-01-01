@@ -1,4 +1,4 @@
-const CACHE='thikra-pwa-flat-v116';
+const CACHE='thikra-pwa-flat-v117';
 const AUDIO_CACHE='thikra-audio-v1';
 const ASSETS=['./','./index.html','./manifest.json','./manifest.webmanifest','./icon-192.png?v=116','./icon-512.png?v=116','./icon-maskable-512.png?v=116'];
 /* v66: the SW must NOT intercept MP3 streaming. Intercepting every media
