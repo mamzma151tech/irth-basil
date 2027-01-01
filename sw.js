@@ -52,7 +52,7 @@ self.addEventListener('fetch',e=>{
   return;
  }
  if(r.headers.has('range')||/\.(m4a|ogg|wav|mp4|webm)$/i.test(url.pathname))return;
- const isDoc=url.pathname==='/'||url.pathname.endsWith('/index.html')||url.pathname.endsWith('/thikra-app/')||url.pathname.endsWith('/thikra-app/index.html');
+ const isDoc=url.pathname.endsWith('/thikra-app/')||url.pathname.endsWith('/thikra-app/index.html');
  if(isDoc){
   /* Cache-first so the app opens instantly; refresh in background. */
   e.respondWith((async()=>{
