@@ -1,9 +1,9 @@
 {
- "versionCode": 14,
- "versionName": "1.13",
+ "versionCode": 15,
+ "versionName": "1.14",
  "apkUrl": "https://irth-basil.vercel.app/irth-basil-prayer.apk",
- "sha256": "fa749a6d004b41aa14883506462c4c7e8135e4e1e5ac1455172b86c63c2ae21f",
+ "sha256": "89d30a13d11482dfcd6fc371941de4c3e1db9f08ba0f7bdd4e284bcc5149c852",
  "size": 3515163,
- "notes": "🤍 نسخة 1.13 — شكل جديد زي كارت المنصة",
+ "notes": "نسخة 1.14 — شكل المنصة بنصوص تطبيق الأذان",
  "releaseType": "stable"
 }
