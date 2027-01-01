@@ -1,0 +1,36 @@
+name: Unpack prayer v1.13
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release zip and unpack to root
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/pkg /tmp/extract
+          gh release download 1.13 --repo "$GITHUB_REPOSITORY" --pattern 'irth-basil-prayer-v113.zip' --dir /tmp/pkg
+          unzip -l /tmp/pkg/irth-basil-prayer-v113.zip
+          unzip -o /tmp/pkg/irth-basil-prayer-v113.zip -d /tmp/extract
+          find /tmp/extract -type f -print
+          APK=$(find /tmp/extract -type f -name 'irth-basil-prayer.apk' | head -n 1)
+          JSON=$(find /tmp/extract -type f -name 'irth-basil-prayer-version.json' | head -n 1)
+          test -n "$APK"
+          test -n "$JSON"
+          cp "$APK" ./irth-basil-prayer.apk
+          cp "$JSON" ./irth-basil-prayer-version.json
+          cat ./irth-basil-prayer-version.json
+          grep -q '1.13' ./irth-basil-prayer-version.json
+          ls -l ./irth-basil-prayer.apk ./irth-basil-prayer-version.json
+          rm .github/workflows/unpack-v113.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add irth-basil-prayer.apk irth-basil-prayer-version.json .github/workflows/unpack-v113.yml
+          git status --short
+          git commit -m 'Publish corrected prayer v1.13 to permanent link'
+          git push
